@@ -1,8 +1,12 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FakultasController;
+use App\Http\Controllers\ProdiController;
+use App\Models\Fakultas;
+use App\Models\Prodi;
 use Illuminate\Support\Facades\Route;
-use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,15 +19,36 @@ use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 |
 */
 
-Route::get('/',  [DashboardController::class, 'index']);
+Route::get('/', [DashboardController::class, 'index'])->name('dashboard.index');
+
+//Fakultas
+Route::get('/fakultas', [FakultasController::class, 'index'])->name('fakultas.index');
+Route::get('/fakultas/create', [FakultasController::class, 'create'])->name('fakultas.create');
+Route::post('/fakultas/store', [FakultasController::class, 'store'])->name('fakultas.store');
+Route::get('/fakultas/edit/{id}', [FakultasController::class, 'edit'])->name('fakultas.edit');
+Route::post('/fakultas/update/{id}', [FakultasController::class, 'update'])->name('fakultas.update');
+Route::get('/fakultas/hapus/{id}', [FakultasController::class, 'destroy'])->name('fakultas.hapus');
 
 
 
 
-Route::get('/profil', function () {
-    return view('profil');
+//Prodi
+Route::get('/prodi', [ProdiController::class, 'index'])->name('prodi.index');
+Route::get('/prodi/create', [ProdiController::class, 'create'])->name('prodi.create');
+Route::post('/prodi/store', [ProdiController::class, 'store'])->name('prodi.store');
+Route::post('/prodi/edit/(id)', [ProdiController::class, 'update'])->name('prodi.update');
+Route::post('/prodi/update/(id)', [ProdiController::class, 'update'])->name('prodi.update');
+
+
+
+
+
+Route::get('/profile', function () {
+    return view('profile');
 });
-
 Route::get('/data', function () {
     return view('data');
 });
+
+route::get('/register', [AuthController::class, 'formRegister'])->name('register');
+route::post('/pos.register', [AuthController::class, 'post'])->name('post');
