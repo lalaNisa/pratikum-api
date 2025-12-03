@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Prodi;
 use App\Models\Fakultas;
 use Illuminate\Http\Request;
@@ -13,7 +14,7 @@ class ProdiController extends Controller
     public function index()
     {
         $prodi = Prodi::all();
-        return view('prodi.index', compact('prodi'));
+        return view('prodi.index',compact('prodi'));
     }
 
     /**
@@ -22,9 +23,8 @@ class ProdiController extends Controller
     public function create()
     {
         $fakultas = Fakultas::all();
-        
         $prodi = Prodi::all();
-        return view('prodi.create', compact('prodi', 'fakultas'));
+        return view('prodi.create',compact('prodi','fakultas'));
     }
 
     /**
@@ -35,12 +35,13 @@ class ProdiController extends Controller
         $validate = $request->validate([
             'nama_prodi' => 'required|max:50',
             'kode_prodi' => 'required',
-            'fakultas_id'=> 'required'
+            'fakultas_id' => 'required'
         ]);
         $prodi = Prodi::create([
             'nama_prodi' => $request->nama_prodi,
             'kode_prodi' => $request->kode_prodi,
-            'fakultas_prodi' => $request->fakultas_prodi
+            'fakultas_id' =>$request->fakultas_id
+            
         ]);
 
         return redirect()->route('prodi.index');
@@ -61,9 +62,7 @@ class ProdiController extends Controller
     {
         $prodi = Prodi::findOrFail($id);
         $fakultas = Fakultas::all();
-
-        return view('prodi.edit', compact('prodi', 'fakultas'));
-        //
+        return view('prodi.edit', compact('prodi','fakultas'));
     }
 
     /**
@@ -71,15 +70,18 @@ class ProdiController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $prodi = Prodi::findOrFail('id');
-        
-        $prodi->update([ 
-            'nama_prodi' => $request->nama_prodi,
-            'kode_prodi' => $request->kode_prodi,
-            'fakultas_prodi' => $request->fakultas_id,
+        $validate = $request->validate([
+            'nama_prodi' => 'required|max:50',
+            'kode_prodi' => 'required',
         ]);
-        
-        //
+
+        $prodi = Prodi::findOrFail($id);
+        $prodi->update([
+            'nama_prodi'=> $request->nama_prodi,
+            'kode_prodi'=> $request->kode_prodi,
+        ]);
+
+        return redirect()->route('prodi.index');
     }
 
     /**
@@ -87,6 +89,9 @@ class ProdiController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $prodi = Prodi::findOrFail($id);
+
+        $prodi->delete();
+        return redirect()->route('prodi.index');
     }
 }

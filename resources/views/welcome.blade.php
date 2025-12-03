@@ -1,16 +1,9 @@
-@extends('layout.app')
+@extends('layouts.app')   
+
 @section('content')
-<!-- Page Heading -->
+                   <!-- Page Heading -->
                     <div class="d-sm-flex align-items-center justify-content-between mb-4">
-
-                    @foreach ($fakultas as $item )
-                     <h1 class="h3 mb-0 text-gray-800">{{ $item->nama_fakultas }}</h1>
-                    @endforeach
-
-                    @foreach ($prodi as $item )
-                     <h1 class="h3 mb-0 text-gray-800">{{ $item->nama_prodi }}</h1>
-                    @endforeach
-                  
+                        <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
                         <a href="#" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm"><i
                                 class="fas fa-download fa-sm text-white-50"></i> Generate Report</a>
                     </div>

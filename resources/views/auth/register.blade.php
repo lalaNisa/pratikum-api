@@ -37,13 +37,12 @@
                                 <h1 class="h4 text-gray-900 mb-4">Daftarkan Akun Anda</h1>
 
                                 @if(session('success'))
-                                    <div class="alert alert-success">{{ session('success') }}</div>
+                                <div class="alert alert-success">{{session('success')}}</div>
                                 @endif
 
-                                 @if($errors->any())
-                                    <div class="alert alert-danger">Passwoard dan Email Salah</div>
+                                @if($errors->any())
+                                <div class="alert alert-danger">Password dan Email Salah</div>
                                 @endif
-
                             </div>
                             <form class="user" action="{{ route('post')}}" method="post" >
                                 @csrf

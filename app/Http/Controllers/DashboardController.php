@@ -4,70 +4,19 @@ namespace App\Http\Controllers;
 
 use App\Models\Fakultas;
 use App\Models\Prodi;
+use App\Models\Mahasiswa;
+use App\Models\Dosen;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
-   
-   public function index(){
+    public function index (){
 
-    $fakultas = Fakultas::all();
-    $prodi = Prodi::all();
-    return view('welcome', compact('fakultas','prodi'));
+        $fakultas = Fakultas::first();
+        $prodi = Prodi::first();
+        $mahasiswa = Mahasiswa::first();
+        $dosen = Dosen::first();
 
-   }
-
-
-
-
-
-
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return view('welcome', compact('fakultas','prodi','mahasiswa','dosen'));
     }
 }
